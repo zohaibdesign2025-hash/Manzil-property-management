@@ -41,6 +41,7 @@ import {
   Option4ManzilAiBanner,
   Option4ExploreDirectory,
 } from './components/Option4Sections';
+import { Option5Body, Option5PropertyCard } from './components/Option5Body';
 import { PropertyCard, WhatsAppIcon } from './components/PropertyCard';
 import {
   PropertyDetailModal,
@@ -91,7 +92,7 @@ const TYPE_ICONS: Record<string, React.ReactNode> = {
 };
 
 export default function App() {
-  const [designOption, setDesignOption] = useState<'option2' | 'option3' | 'option4'>('option4');
+  const [designOption, setDesignOption] = useState<'option2' | 'option3' | 'option4' | 'option5'>('option4');
   const [lang, setLang] = useState<'en' | 'ar'>('en');
   const [activeNav, setActiveNav] = useState('');
   const [properties, setProperties] = useState<Property[]>(PROPERTIES);
@@ -333,7 +334,7 @@ export default function App() {
     setProperties((prev) => [newProp, ...prev]);
   };
 
-  const switchDesign = (opt: 'option2' | 'option3' | 'option4') => {
+  const switchDesign = (opt: 'option2' | 'option3' | 'option4' | 'option5') => {
     setDesignOption(opt);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -359,13 +360,13 @@ export default function App() {
         onQuickFilter={handleQuickFilter}
         onScrollTo={scrollToSection}
         activeNav={activeNav}
-        overlayMode={designOption === 'option2' || designOption === 'option3'}
+        overlayMode={designOption === 'option2' || designOption === 'option3' || designOption === 'option5'}
         option3Glass={designOption === 'option3'}
       />
 
       <main>
-        {/* 2 & 3. Hero Section (Option 2, 3, or 4) + Manzil AI Beta + Dynamic Stats */}
-        {designOption === 'option2' ? (
+        {/* 2 & 3. Hero Section (Option 2, 3, 4, or 5) + Manzil AI Beta + Dynamic Stats */}
+        {designOption === 'option2' || designOption === 'option5' ? (
           <HeroOption2
             lang={lang}
             filters={filters}
@@ -485,18 +486,29 @@ export default function App() {
                 </div>
               ) : (
                 <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-                  {searchResults.map((prop) => (
-                    <PropertyCard
-                      key={prop.id}
-                      property={prop}
-                      isSaved={savedIds.includes(prop.id)}
-                      onToggleSave={toggleSave}
-                      onSelect={setActiveProperty}
-                      variant="compact"
-                      designOption={designOption}
-                      lang={lang}
-                    />
-                  ))}
+                  {searchResults.map((prop) =>
+                    designOption === 'option5' ? (
+                      <Option5PropertyCard
+                        key={prop.id}
+                        property={prop}
+                        isSaved={savedIds.includes(prop.id)}
+                        onToggleSave={toggleSave}
+                        onSelect={setActiveProperty}
+                        lang={lang}
+                      />
+                    ) : (
+                      <PropertyCard
+                        key={prop.id}
+                        property={prop}
+                        isSaved={savedIds.includes(prop.id)}
+                        onToggleSave={toggleSave}
+                        onSelect={setActiveProperty}
+                        variant="compact"
+                        designOption={designOption}
+                        lang={lang}
+                      />
+                    )
+                  )}
                 </div>
               )}
             </div>
@@ -534,6 +546,20 @@ export default function App() {
           </>
         )}
 
+        {designOption === 'option5' ? (
+          <Option5Body
+            lang={lang}
+            featuredProperties={properties.filter((p) => p.isFeatured)}
+            recentProperties={recentProperties}
+            savedIds={savedIds}
+            onToggleSave={toggleSave}
+            onSelectProperty={setActiveProperty}
+            onSelectProject={setActiveProject}
+            onSelectGovernorate={handleGovernorateSelect}
+            onSelectAgent={handleAgentSelect}
+          />
+        ) : (
+          <>
         {/* 4. Browse by Property Type */}
         <section className="bg-white py-10 sm:py-16">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
@@ -1235,6 +1261,8 @@ export default function App() {
             </div>
           </section>
         )}
+          </>
+        )}
       </main>
 
       {/* 12. Footer */}
@@ -1471,6 +1499,7 @@ export default function App() {
             { id: 'option2', label: 'Option 2' },
             { id: 'option3', label: 'Option 3' },
             { id: 'option4', label: 'Option 4' },
+            { id: 'option5', label: 'Option 5' },
           ] as const).map((opt) => (
             <button
               key={opt.id}
