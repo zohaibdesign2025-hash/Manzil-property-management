@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Outfit", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
+}
+
+:root {
+  --manzil-background: #f8f9fa;
+  --manzil-surface-white: #ffffff;
+  --manzil-surface-low: #f3f4f5;
+  --manzil-surface: #edeeef;
+  --manzil-surface-high: #e1e3e4;
+  --manzil-primary: #311d61;
+  --manzil-brand: #483579;
+  --manzil-brand-tint: #e9ddff;
+  --manzil-on-primary-container: #b7a2ee;
+  --manzil-gold: #ffdea4;
+  --manzil-gold-dim: #e7c17a;
+  --manzil-on-gold: #261900;
+  --manzil-ink: #191c1d;
+  --manzil-muted: #494550;
+  --manzil-line: #e5e7eb;
+  --manzil-outline-variant: #cac4d1;
+  --manzil-whatsapp: #25d366;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--manzil-surface-white);
+  color: var(--manzil-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Signature giant architectural footer wordmark filled with Manzil brand & photography */
+.manzil-footer-wordmark {
+  background-image: linear-gradient(
+      180deg,
+      rgba(49, 29, 97, 0.72) 0%,
+      rgba(72, 53, 121, 0.88) 100%
+    ),
+    url("/assets/manzil/prop-zy3umzqxvfndg7dy.webp");
+  background-size: cover;
+  background-position: center 45%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

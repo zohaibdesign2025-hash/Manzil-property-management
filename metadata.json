@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Manzil — Bahrain Real Estate",
+  "description": "Browse hundreds of villas and apartments for sale and rent across the Kingdom of Bahrain with Manzil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
